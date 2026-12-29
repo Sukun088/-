@@ -1,0 +1,113 @@
+import { buildings, leila } from './Places.js'
+import { east } from './expansion.js'
+const eastEnabled = true
+// Coordinates in metres. +X east, -Z north. Tiles share a global height field.
+export const settings = {
+  seed: 432,
+  tile: 40,
+  step: 0.5,
+  water: 0,
+  spawn: [0, 22],
+  zoom: 5.25,
+  biomes: {
+    valley: {
+      grass: ['#808f48', '#abb45e', '#688348'],
+      trees: ['pine', 'pine', 'fir', 'birch'],
+      grassDensity: 1,
+    },
+    taiga: {
+      grass: ['#677e48', '#899c53', '#577144'],
+      trees: ['fir', 'pine'],
+      grassDensity: 0.8,
+    },
+  },
+  zones: [
+    {
+      id: 'lake',
+      objects: buildings,
+      npcs: [leila],
+      name: 'Тихая долина',
+      origin: [-120, -120],
+      tiles: [6, 6],
+      biome: 'valley',
+      trees: 680,
+      rocks: 215,
+      bushes: 320,
+      ponds: [{ x: 13, z: -5, rx: 21, rz: 22 }],
+      clearings: [
+        [0, 22, 17],
+        [-35, -21, 15],
+        [38, -26, 9],
+        [78, -48, 6],
+        [20, 17, 5],
+        [30, -24, 4],
+      ],
+      trails: [
+        [
+          [73, -47],
+          [80, -37],
+          [99, -15],
+          [115, 0],
+        ],
+        [
+          [5, 120],
+          [7, 84],
+          [-6, 61],
+          [3, 42],
+          [1, 29],
+          [0, 22],
+          [-2.8, 16],
+          [-9, 7],
+          [-13, -5],
+          [-10, -23],
+          [2, -34],
+          [24, -36],
+          [37, -28],
+          [51, -30],
+          [73, -47],
+          [85, -85],
+          [79, -117],
+        ],
+      ],
+      landmarks: [
+        ['sign', -3.65, 19.9],
+        ['fence', -5.5, 19.7],
+        ['tower', 30, -28],
+        ['tower', -56, 54],
+        ['fence', 28, -26],
+      ],
+      grove: [
+        ['pine', -8, 16, 10],
+        ['fir', -11, 18, 8],
+        ['birch', -6.8, 13, 8],
+        ['pine', 10.6, 15, 10],
+        ['pine', 11.4, 17, 8],
+        ['birch', 8.6, 19, 7],
+        ['pine', -15, 3, 11],
+        ['fir', -11, -1, 9],
+        ['pine', -13, -12, 10],
+      ],
+      stones: [
+        [5.5, 17, 1.1],
+        [6.6, 16.6, 0.74],
+        [-5.1, 18, 0.68],
+        [-6, 17.5, 0.43],
+        [2.6, 14, 0.38],
+        [-8, 1, 1.6],
+      ],
+      animals: { deer: 9, fox: 7, hare: 12 },
+      sightings: {
+        deer: [
+          [-4.7, 12.5],
+          [-9.9, 7.8],
+        ],
+        fox: [[1.45, 18.6]],
+        hare: [
+          [-2.3, 19],
+          [4.7, 20.1],
+        ],
+      },
+    },
+    ...(eastEnabled ? [east] : []),
+  ],
+}
